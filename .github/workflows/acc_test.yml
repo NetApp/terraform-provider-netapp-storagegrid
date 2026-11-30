@@ -31,6 +31,9 @@ jobs:
     # because Dependabot doesn't get access to secrets, and we don't need it to run our ACC TEST, let skip them for that user
     if: ${{ vars.STORAGEGRID_ACC_TESTS == 'true' && github.actor != 'dependabot[bot]' }}
     env:
+      # The provider does not use cgo.  Without this, go builds runtime/cgo, and that fails on a runner whose gcc is
+      # newer than its binutils: "as: unrecognized option '--gdwarf-5'" (gcc 11+ asks for DWARF 5, as needs 2.35+).
+      CGO_ENABLED: "0"
       TF_ACC_STORAGEGRID_HOST: ${{ secrets.TF_ACC_STORAGEGRID_HOST }}
       TF_ACC_STORAGEGRID_USER: ${{ secrets.TF_ACC_STORAGEGRID_USER }}
       TF_ACC_STORAGEGRID_PASS: ${{ secrets.TF_ACC_STORAGEGRID_PASS }}
