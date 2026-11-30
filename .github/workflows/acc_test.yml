@@ -51,6 +51,13 @@ jobs:
         with:
           terraform_wrapper: false
 
+      # go test builds the test binary in a temporary directory and runs it from there.  On this runner /tmp does not allow
+      # to run programs ("fork/exec /tmp/go-build.../grid.test: permission denied"), so use a directory of the runner.
+      - name: Use a temporary directory that can run programs
+        run: |
+          mkdir -p "$RUNNER_TEMP/go-tmp"
+          echo "GOTMPDIR=$RUNNER_TEMP/go-tmp" >> "$GITHUB_ENV"
+
       - name: Run the acceptance tests of the grid_ resources
         run: |
           export GOFLAGS=-buildvcs=false
