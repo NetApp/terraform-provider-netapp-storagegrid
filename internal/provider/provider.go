@@ -210,6 +210,8 @@ func (p *StorageGRIDProvider) DataSources(ctx context.Context) []func() datasour
 		grid.NewGridAccountDataSource,
 		grid.NewGridAccountsDataSource,
 		grid.NewGridInfoDataSource,
+		grid.NewClientCertificateDataSource,
+		grid.NewGridClientCertificatesDataSource,
 	}
 }
 
