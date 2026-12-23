@@ -34,8 +34,8 @@ type GridClientCertificatesDataSource struct {
 
 // GridClientCertificatesDataSourceModel describes the data source data model.
 type GridClientCertificatesDataSourceModel struct {
-	CxProfileName          types.String                           `tfsdk:"cx_profile_name"`
-	GridClientCertificates []ClientCertificateDataSourceItemModel `tfsdk:"grid_client_certificates"`
+	CxProfileName          types.String                            `tfsdk:"cx_profile_name"`
+	GridClientCertificates []ClientCertificateDataSourceItemModel  `tfsdk:"grid_client_certificates"`
 	Filter                 *GridClientCertificatesDataSourceFilter `tfsdk:"filter"`
 }
 
